@@ -117,14 +117,7 @@ python train.py \
     --epochs 150
 ```
 
-### Smaller Batch Size (for limited GPU memory)
-```bash
-python train.py \
-    --dataset levir \
-    --root_folder /data/train \
-    --batch_size 16 \
-    --num_workers 2
-```
+
 
 ---
 
