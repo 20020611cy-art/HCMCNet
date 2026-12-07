@@ -85,29 +85,9 @@ class EncoderDecoder(nn.Module):
 
             post_feats= self.backbone( modal_x)
             # decoder 接受两组特征
-            # out = self.decode_head(pre_feats, post_feats)
+            out = self.decode_head(pre_feats, post_feats)
 
-            #在编码时将双时相特征融合成一个特征传给解码器
-            fused_feats = []
-            for i, (pre, post) in enumerate(zip(pre_feats, post_feats)):
-
-                diff = torch.abs(pre - post)
-                attn = torch.sigmoid(diff)
-                mul = pre * post
-                if i < 2:  # 浅层
-                    fused = torch.cat([
-                        pre,
-                        post,
-                        diff,
-                    ], dim=1)
-                else:  # 深层
-                    fused = torch.cat([
-                        pre,
-                        post,
-                        diff,
-                    ], dim=1)
-
-                fused_feats.append(fused)
+            
             out = self.decode_head(fused_feats)
 
             #分类头
